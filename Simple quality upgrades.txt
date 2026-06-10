@@ -1,0 +1,36 @@
+Simple quality-of-life upgrades 
+
+(This Fork) 
+
+This repository enhances the original YNOT Video Downloader by adding 
+desktop usability features that streamline the downloading workflow: 
+
+--------------------------------------------------------------------------------------
+
+1: Download with Enter Key: 
+
+Pressing the Enter / Return key while cursor is active inside the URL text box, 
+now instantly initiates the download process, eliminating unnecessary mouse navigation. 
+
+This function is (my own user preference) helpful when using my Macro-pad 
+
+--------------------------------------------------------------------------------------
+
+2: Native Right-Click Context Menu: 
+
+Added a fully-integrated right-click mouse menu specifically for the URL entry box, 
+enabling smooth Cut, Copy, and Paste mouse operations for quick link handling. 
+
+--------------------------------------------------------------------------------------
+
+3: Intelligent Window Isolation: 
+
+Input key bindings are carefully targeted to the input box, preventing accidental 
+downloads or background loops while adjusting the app settings.
+
+--------------------------------------------------------------------------------------
+
+Upgrades by Pro 6/6/2026.
+
+
+

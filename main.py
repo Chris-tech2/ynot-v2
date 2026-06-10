@@ -63,6 +63,13 @@ class YnotGui:
         self.url_entry = ttk.Entry(self.frame, width=50)
         self.url_entry.grid(row=0, column=1, sticky=(tk.W, tk.E), pady=5)
 
+        # ------------------------------------------------------
+
+        #      Add this line below to make the Enter key trigger the download
+        #      self.url_entry.bind("<Return>", lambda event: self.download())
+
+        # ------------------------------------------------------
+
         # Include Transcript checkbox
         self.include_transcript_var = tk.BooleanVar()
         self.include_transcript_check = ttk.Checkbutton(
@@ -113,6 +120,37 @@ class YnotGui:
         self.file_link.grid(row=5, column=0, columnspan=2, pady=5)
         self.file_link.bind("<Button-1>", self.open_file_location)
         self.saved_filepath = None
+
+        # Add this line to make Enter work specifically when inside the URL box
+        self.url_entry.bind("<Return>", lambda event: self.download())
+
+        # Create a right-click context menu
+        self.context_menu = tk.Menu(self.root, tearoff=0)
+
+        def safe_paste():
+            try:
+                self.url_entry.insert(tk.INSERT, self.root.clipboard_get())
+            except tk.TclError:
+                pass
+
+        def safe_copy():
+            text = self.url_entry.get()
+            if text:
+                self.root.clipboard_clear()
+                self.root.clipboard_append(text)
+
+        def safe_cut():
+            safe_copy()
+            self.url_entry.delete(0, tk.END)
+
+        self.context_menu.add_command(label="Cut", command=safe_cut)
+        self.context_menu.add_command(label="Copy", command=safe_copy)
+        self.context_menu.add_command(label="Paste", command=safe_paste)
+
+        # Bind right-click handler
+        self.url_entry.bind(
+            "<Button-3>", lambda e: self.context_menu.post(e.x_root, e.y_root)
+        )
 
     def _on_batch_mode_toggle(self):
         if self.batch_mode_var.get():
